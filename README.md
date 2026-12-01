@@ -1,21 +1,16 @@
 # MeG AI
 
-Türkçe yapay zekâ sohbeti, görsel üretme ve belge hazırlama web uygulaması.
+MeG AI, Cloudflare Pages ve Workers AI ile çalışan Türkçe yapay zekâ sohbet uygulamasıdır.
 
-## Kurulum
-```bash
-npm install
-npm run dev
-```
+## Cloudflare Pages dağıtımı
+- GitHub deposunu Cloudflare Pages'e bağla.
+- Framework preset: None
+- Build command: boş bırak
+- Build output directory: public
+- Root directory: boş bırak
 
-## Yapay zekâ bağlantısı
-Sunucu ortam değişkenlerine `OPENAI_API_KEY` ekleyin. Anahtarı asla tarayıcı koduna veya GitHub deposuna koymayın.
+Workers AI bağlantısı için Cloudflare Pages projesinde Settings > Functions > Workers AI bölümünden AI binding'i ekle (variable name: AI). Wrangler yapılandırması kullanılıyorsa wrangler.toml içindeki binding'i de kontrol et.
 
-- Sohbet ve belge hazırlama: OpenAI Chat Completions API
-- Görsel üretme: OpenAI Images API
+Uygulama /api/chat endpoint'ine istek gönderir ve @cf/meta/llama-3.1-8b-instruct modelini kullanır. Cloudflare Workers AI ücretsiz planında günlük kota vardır; sınırsız değildir. Modelin hesap/plan uygunluğu Cloudflare panelinde kontrol edilmelidir.
 
-## Yayınlama
-Projeyi Next.js destekleyen bir hosting servisine bağlayın ve `OPENAI_API_KEY` değerini hosting servisinin Environment Variables bölümüne ekleyin. Build komutu: `npm run build`.
-
-## Notlar
-Bu başlangıç sürümünde görsel dosyası yükleme/görüntüleme, görsel üretme, sohbet ve belge metni oluşturma bulunur. PDF/Word dosyalarını içe aktarıp okuma, ses ve web araştırması henüz eklenmemiştir. API kullanımı ücret doğurabilir.
+Bu sürüm canlı sohbet odaklıdır. Görsel üretme, ses ve PDF/Word dosyası okuma henüz ekli değildir.
